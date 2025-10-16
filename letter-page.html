@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Letter Page</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #f0f0f0;
+        overflow: hidden;
+        position: relative;
+      }
+
+      /* Collage Background Container */
+      .collage-background {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 80vw;
+        height: 80vh;
+        display: grid;
+        grid-template-columns: repeat(2, 150px); /* PC: 2 columns */
+        grid-template-rows: repeat(2, 150px); /* PC: 2 rows */
+        grid-template-areas:
+          "img1 img2"
+          "img3 img4"
+          "img5 img5";
+        gap: 5px;
+        z-index: 0;
+      }
+
+      .collage-background img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        border: 1px solid #fff;
+        filter: grayscale(100%);
+        border-radius: 8px; /* Added for better look */
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow for aesthetics */
+      }
+
+      /* Blank Paper Styles */
+      #blank-paper {
+        position: relative;
+        width: 600px;
+        height: 400px;
+        background-color: #fff;
+        border: 2px solid #ccc;
+        border-radius: 6px;
+        padding: 20px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        z-index: 1;
+        overflow: auto;
+        text-align: left;
+      }
+
+      #blank-paper[contenteditable="true"] {
+        outline: none;
+        font-family: Arial, sans-serif;
+        font-size: 16px;
+      }
+
+      /* Hearts Styles */
+      .hearts {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 0.5;
+        pointer-events: none;
+      }
+
+      .heart {
+        position: absolute;
+        bottom: 0;
+        width: 50px;
+        height: 50px;
+        background: transparent;
+        animation: floatUp 6s ease-in-out infinite;
+      }
+
+      .heart:before,
+      .heart:after {
+        position: absolute;
+        content: "";
+        left: 25px;
+        top: 0;
+        width: 30px;
+        height: 50px;
+        background: #d00000;
+        border-radius: 50px 50px 0 0;
+        transform: rotate(-45deg);
+        transform-origin: 0 100%;
+      }
+
+      .heart:after {
+        left: 0;
+        transform: rotate(45deg);
+        transform-origin: 100% 100%;
+      }
+
+      .heart.a1 {
+        left: 20%;
+        animation-delay: 0s;
+      }
+      .heart.a2 {
+        left: 50%;
+        animation-delay: 2s;
+      }
+      .heart.a3 {
+        left: 80%;
+        animation-delay: 4s;
+      }
+      .heart.a4 {
+        left: 30%;
+        animation-delay: 1s;
+      }
+      .heart.a5 {
+        left: 70%;
+        animation-delay: 3s;
+      }
+
+      @keyframes floatUp {
+        0% {
+          bottom: 0;
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+        100% {
+          bottom: 100%;
+          opacity: 0;
+          transform: translateY(-100vh) scale(0.5);
+        }
+      }
+
+      /* Media Queries for Mobile (max-width: 600px) */
+      @media (max-width: 600px) {
+        /* Adjust Collage for Mobile - Matches Sketch: Top (1+2), Middle Empty, Bottom (3+4), Full (5) */
+        .collage-background {
+          width: 95vw; /* Fuller width for framing */
+          height: 90vh; /* Taller for better vertical spread */
+          grid-template-columns: repeat(2, 1fr); /* 2 equal columns */
+          grid-template-rows: 80px 250px 80px 80px; /* Top small, middle tall empty, bottom small rows */
+          grid-template-areas:
+            "img1 img2" /* Top: Side-by-side */
+            " .   . " /* Middle: Empty for paper framing */
+            "img3 img4" /* Bottom: Side-by-side */
+            "img5 img5"; /* Full-width bottom */
+          gap: 3px; /* Tighter gap */
+          padding: 5px; /* Minimal padding */
+          border: 1px solid rgba(255, 255, 255, 0.3); /* Subtle border for polish */
+          border-radius: 10px; /* Rounded container for good look */
+        }
+
+        .collage-background img {
+          object-fit: cover; /* Sharper fill for mobile */
+          border-radius: 6px;
+          box-shadow: 0 1px 5px rgba(0, 0, 0, 0.15); /* Lighter shadow */
+        }
+
+        /* Adjust Blank Paper for Mobile - Centered in middle empty space */
+        #blank-paper {
+          width: 95vw; /* Matches collage width */
+          height: 60vh; /* Taller for editing space */
+          max-height: 300px; /* Prevent overflow */
+          font-size: 14px; /* Readable on small screens */
+          padding: 15px; /* Touch-friendly padding */
+          margin-top: 10vh; /* Slight offset to align with middle empty row */
+          border: 2px solid #ddd; /* Softer border */
+          box-shadow: 0 3px 15px rgba(0, 0, 0, 0.15); /* Gentler shadow for mobile */
+        }
+
+        /* Adjust Hearts for Mobile - Better spread and speed */
+        .heart {
+          width: 30px; /* Smaller */
+          height: 30px;
+          animation-duration: 5s; /* Slightly faster */
+        }
+
+        .heart.a1 {
+          left: 10%;
+        }
+        .heart.a2 {
+          left: 30%;
+        }
+        .heart.a3 {
+          left: 60%;
+        }
+        .heart.a4 {
+          left: 80%;
+        }
+        .heart.a5 {
+          left: 45%;
+          animation-delay: 2.5s;
+        } /* Added one more for variety */
+      }
+    </style>
+  </head>
+  <body>
+    <div class="collage-background">
+      <img
+        src="images/photo1.jpg"
+        alt="MY BABYY KATH"
+        style="grid-area: img1"
+      />
+      <img
+        src="images/photo2.jpg"
+        alt="MY BABYY KATH"
+        style="grid-area: img2"
+      />
+      <img
+        src="images/photo3.jpg"
+        alt="MY BABYY KATH"
+        style="grid-area: img3"
+      />
+      <img
+        src="images/photo4.jpg"
+        alt="MY BABYY KATH"
+        style="grid-area: img4"
+      />
+      <img
+        src="images/photo5.jpg"
+        alt="MY BABYY KATH"
+        style="grid-area: img5; grid-column: 1 / -1"
+      />
+    </div>
+
+    <div id="blank-paper" contenteditable="true">
+      Write your letter or add words here...
+    </div>
+
+    <div class="hearts">
+      <div class="heart a1"></div>
+      <div class="heart a2"></div>
+      <div class="heart a3"></div>
+      <div class="heart a4"></div>
+      <div class="heart a5"></div>
+    </div>
+  </body>
+</html>
